@@ -238,8 +238,7 @@ export class StarshipMissingError extends Error {
 }
 
 export type ActiveConfig =
-  | { kind: 'file'; path: string }
-  | { kind: 'defaults'; path: string; reason: string };
+  { kind: 'file'; path: string } | { kind: 'defaults'; path: string; reason: string };
 
 /**
  * The config Starship loads in this environment, by its own rule:

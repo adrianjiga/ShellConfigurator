@@ -87,9 +87,13 @@ describe('expandShellPath', () => {
   it.each([
     ['~/x', '/real/home/x'],
     ['"$HOME/x"', '/real/home/x'],
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: intentional shell syntax under test
     ["'${DOT}/zsh'", '/dots/zsh'],
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: intentional shell syntax under test
     ['${UNSET:-/fallback}/x', '/fallback/x'],
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: intentional shell syntax under test
     ['${EMPTY:-$DOT}/x', '/dots/x'],
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: intentional shell syntax under test
     ['${XDG_CONFIG_HOME:-$HOME/.config}/zsh', '/real/home/.config/zsh'],
   ])('expands %s', (raw, expected) => {
     expect(expandShellPath(raw, env)).toBe(expected);
