@@ -34,9 +34,7 @@ export type InstallTaskId =
  * "install this id" cannot be confused and no consumer needs to know a magic value.
  */
 export type NerdFontChoice =
-  | { kind: 'none' }
-  | { kind: 'select' }
-  | { kind: 'install'; id: string };
+  { kind: 'none' } | { kind: 'select' } | { kind: 'install'; id: string };
 
 export const NO_NERD_FONT: NerdFontChoice = { kind: 'none' };
 

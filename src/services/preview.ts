@@ -29,8 +29,7 @@ export const PREVIEW_DEBOUNCE_MS = 200;
  * What the preview should show: the real starship output, or a fallback and why.
  */
 export type PreviewResult =
-  | { mode: 'real'; text: string }
-  | { mode: 'static'; reason: 'starship-missing' | 'render-failed' };
+  { mode: 'real'; text: string } | { mode: 'static'; reason: 'starship-missing' | 'render-failed' };
 
 /**
  * The seams `renderPromptAsync` renders through, so tests can fake every piece
